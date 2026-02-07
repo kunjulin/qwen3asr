@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語音轉文字 - Qwen3-ASR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>語音轉文字</h1>
+      <p class="subtitle">Qwen3-ASR · 多語言辨識</p>
+    </header>
+
+    <main class="main">
+      <section class="settings-section">
+        <div class="setting-row">
+          <label for="modelSelect" class="setting-label">ASR 模型</label>
+          <select id="modelSelect" class="setting-select">
+            <option value="1.7b">Qwen3-ASR-1.7B（較準確）</option>
+            <option value="0.6b">Qwen3-ASR-0.6B（輕量、較快）</option>
+          </select>
+          <span id="modelStatus" class="model-status"></span>
+        </div>
+        <div class="setting-row">
+          <label for="languageSelect" class="setting-label">辨識語言</label>
+          <select id="languageSelect" class="setting-select">
+          <option value="auto">自動偵測</option>
+          <option value="minnan">閩南話</option>
+          <option value="chinese_tw">台灣中文</option>
+          <option value="english">英文</option>
+          <option value="vietnamese">越南話</option>
+          <option value="cantonese">廣東話</option>
+          <option value="indonesian">印尼話</option>
+          <option value="malay">馬來語</option>
+        </select>
+        </div>
+        <div class="setting-row">
+          <label class="setting-checkbox">
+            <input type="checkbox" id="outputTraditional" checked>
+            <span>輸出正體中文</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="button-group">
+          <button type="button" id="recordBtn" class="btn btn-primary">
+            <span class="btn-icon">🎙️</span>
+            <span class="btn-text">開始錄音</span>
+          </button>
+          <label class="btn btn-secondary">
+            <span class="btn-icon">📁</span>
+            <span class="btn-text">上傳音訊檔</span>
+            <input type="file" id="fileInput" accept="audio/*" hidden>
+          </label>
+        </div>
+      </section>
+
+      <section class="status">
+        <div id="statusText" class="status-text">選擇錄音或上傳音訊檔</div>
+        <div id="recordingIndicator" class="recording-indicator hidden">
+          <span class="pulse"></span>
+          <span>錄音中...</span>
+        </div>
+      </section>
+
+      <section class="result">
+        <h2>辨識結果</h2>
+        <div id="resultContent" class="result-content">
+          <p class="placeholder">辨識結果將顯示於此</p>
+        </div>
+        <div id="languageTag" class="language-tag hidden"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://github.com/QwenLM/Qwen3-ASR" target="_blank" rel="noopener">Qwen3-ASR</a></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

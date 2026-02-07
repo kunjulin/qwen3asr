@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Uploads
+backend/uploads/
+uploads/
+
+# Models (若本地下載)
+models/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
